@@ -14,7 +14,7 @@ const vietnameseDate = (date) => date.split("-").reverse().join("/");
 
 const features = [
   {
-    title: "Đăng nhập một lần",
+    title: "Identity và SSO",
     text: "Người dùng đăng nhập bằng Keycloak một lần cho mọi ứng dụng. Tài khoản quản trị của realm saigonos dùng thêm mã OTP.",
     to: "/docs/apps/login",
     icon: (
@@ -36,7 +36,7 @@ const features = [
     ),
   },
   {
-    title: "Dữ liệu và REST API",
+    title: "Quản lý dữ liệu và REST API",
     text: "PostgREST tạo REST API từ schema của từng ứng dụng trong PostgreSQL. Row-Level Security kiểm tra quyền trên từng dòng. Audit log ghi lại thay đổi của các bảng được chọn.",
     to: "/docs/apps/database",
     icon: (
