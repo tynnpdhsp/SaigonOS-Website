@@ -11,8 +11,31 @@ const repo = "https://github.com/tynnpdhsp/SaigonOS";
 const tagline = "Một lõi chung cho các ứng dụng chuyển đổi số";
 const pageTitle = `SaigonOS - ${tagline}`;
 const vietnameseDate = (date) => date.split("-").reverse().join("/");
+const keepLastWords = (text) => text.replace(/ (\S+)$/, "\u00a0$1");
 
 const features = [
+  {
+    title: "Tạo ứng dụng trên trình duyệt",
+    text: "Quản trị viên tạo bảng dữ liệu, form, quyền, quy trình duyệt và thông báo tự động bằng cách chọn và điền, không cần viết mã. Lõi sinh cơ sở dữ liệu, REST API và màn hình từ các lựa chọn này.",
+    to: "/docs/admin/app-builder",
+    icon: (
+      <>
+        <rect x="3" y="4" width="18" height="16" rx="1.5" />
+        <path d="M3 8.5h18M8.5 8.5V20M12 14.25h5.5M14.75 11.5V17" />
+      </>
+    ),
+  },
+  {
+    title: "Console quản trị",
+    text: "Quản trị viên cài đặt và cập nhật ứng dụng, tạo tài khoản, chọn vai trò và xem trạng thái của từng service trên một trang web. Mỗi lần đăng nhập cần mật khẩu và mã OTP.",
+    to: "/docs/admin/console",
+    icon: (
+      <>
+        <rect x="3" y="4" width="18" height="12.5" rx="1.5" />
+        <path d="M8.5 20.5h7M12 16.5v4M7 8l2.5 2.25L7 12.5M12 12.5h4.5" />
+      </>
+    ),
+  },
   {
     title: "Identity và SSO",
     text: "Người dùng đăng nhập bằng Keycloak một lần cho mọi ứng dụng. Tài khoản quản trị của realm saigonos dùng thêm mã OTP.",
@@ -105,6 +128,17 @@ const features = [
     ),
   },
   {
+    title: "Sao lưu và khôi phục",
+    text: "Một lệnh sao lưu cơ sở dữ liệu, file và các ứng dụng trong lúc hệ thống vẫn chạy. Gói sao lưu có mã băm của từng phần và khôi phục được trên một máy mới.",
+    to: "/docs/admin/backup",
+    icon: (
+      <>
+        <path d="M4 12a8 8 0 1 0 2.6-5.9L4 8.5" />
+        <path d="M4 4v4.5h4.5M12 7.5V12l3 2" />
+      </>
+    ),
+  },
+  {
     title: "Giám sát",
     text: "Prometheus thu metrics và Loki lưu log của các container. Grafana hiển thị cả hai. Giám sát mặc định tắt.",
     to: "/docs/admin/monitoring",
@@ -188,7 +222,7 @@ export default function Home() {
                   <h3>
                     <Link to={feature.to}>{feature.title}</Link>
                   </h3>
-                  <p>{feature.text}</p>
+                  <p>{keepLastWords(feature.text)}</p>
                 </div>
               ))}
             </div>
