@@ -139,9 +139,8 @@ try {
   const readme = read("README.md");
   const list = releases(read("CHANGELOG.md"));
   if (!list.length) throw new Error("CHANGELOG.md của repo SaigonOS chưa có bản phát hành nào");
-  const intro = readme.split("\n").find((line) => /^\p{L}/u.test(line));
   const install = section(readme, "Cài đặt").match(/```bash\n([\s\S]*?)```/)?.[1].trim();
-  if (!intro || !install) throw new Error("README.md của repo SaigonOS thiếu đoạn giới thiệu hoặc lệnh cài đặt");
+  if (!install) throw new Error("README.md của repo SaigonOS thiếu lệnh cài đặt");
   const parts = section(readme, "Thành phần").split("\n").slice(1);
   const diagramNote = parts.find((line) => /^\p{L}/u.test(line));
   const components = parts
@@ -158,7 +157,6 @@ try {
   const core = {
     version: latest.version,
     date: latest.date,
-    intro,
     install,
     diagramNote: diagramNote ? linkParts(diagramNote) : [],
     components,

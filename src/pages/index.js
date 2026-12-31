@@ -10,13 +10,34 @@ import styles from "./index.module.css";
 const repo = "https://github.com/tynnpdhsp/SaigonOS";
 const tagline = "Một lõi chung cho các ứng dụng chuyển đổi số";
 const pageTitle = `SaigonOS - ${tagline}`;
+const intro = [
+  {
+    text: "SaigonOS là phần lõi nguồn mở của một hệ điều hành chuyển đổi số (DX-OS). Hệ thống cung cấp SSO, API Gateway, quản lý dữ liệu, lưu trữ file và workflow để các ứng dụng dùng chung. Quản trị viên có thể ",
+  },
+  { text: "tạo ứng dụng ngay trên trình duyệt", to: "/docs/admin/app-builder" },
+  { text: " mà không cần viết code." },
+];
+const description = intro.map((part) => part.text).join("");
 const vietnameseDate = (date) => date.split("-").reverse().join("/");
 const keepLastWords = (text) => text.replace(/ (\S+)$/, "\u00a0$1");
+const keepHyphens = (text) => text.replaceAll("-", "\u2011");
+
+function LinkedText({ parts }) {
+  return parts.map((part, index) =>
+    part.to || part.href ? (
+      <Link key={index} to={part.to} href={part.href}>
+        {part.text}
+      </Link>
+    ) : (
+      <span key={index}>{part.text}</span>
+    ),
+  );
+}
 
 const features = [
   {
     title: "Tạo ứng dụng trên trình duyệt",
-    text: "Quản trị viên tạo bảng dữ liệu, form, quyền, quy trình duyệt và thông báo tự động bằng cách chọn và điền, không cần viết mã. Lõi sinh cơ sở dữ liệu, REST API và màn hình từ các lựa chọn này.",
+    text: "Quản trị viên tạo bảng dữ liệu, form, quyền, quy trình duyệt và thông báo tự động bằng cách chọn và điền, không cần viết code. Lõi sinh cơ sở dữ liệu, REST API và màn hình từ các lựa chọn này.",
     to: "/docs/admin/app-builder",
     icon: (
       <>
@@ -149,7 +170,7 @@ const features = [
 export default function Home() {
   const [latest] = core.releases;
   return (
-    <Layout description={core.intro}>
+    <Layout description={description}>
       <Head>
         <title>{pageTitle}</title>
         <meta property="og:title" content={pageTitle} />
@@ -161,7 +182,7 @@ export default function Home() {
               {
                 "@type": "SoftwareSourceCode",
                 name: "SaigonOS",
-                description: core.intro,
+                description,
                 url: "https://www.saigonos.org/",
                 codeRepository: repo,
                 license: "https://www.apache.org/licenses/LICENSE-2.0",
@@ -180,7 +201,9 @@ export default function Home() {
                 Phiên bản {core.version}, phát hành ngày {vietnameseDate(core.date)}
               </Link>
               <h1 className={styles.title}>{tagline.replace(/ (dụng|đổi|số)/g, " $1")}</h1>
-              <p className={styles.lead}>{core.intro.replaceAll("-", "‑")}</p>
+              <p className={styles.lead}>
+                <LinkedText parts={intro.map((part) => ({ ...part, text: keepLastWords(keepHyphens(part.text)) }))} />
+              </p>
               <div className={styles.actions}>
                 <Link className="button button--primary button--lg" to="/docs/install">
                   Bắt đầu cài đặt
@@ -195,7 +218,7 @@ export default function Home() {
                 {core.install}
               </CodeBlock>
               <p className={styles.note}>
-                Yêu cầu về máy và các bước chi tiết có ở trang <Link to="/docs/install">Cài đặt</Link>.
+                Yêu cầu về máy và các bước chi tiết có ở trang <Link to="/docs/install">Cài&nbsp;đặt</Link>.
               </p>
             </div>
           </div>
@@ -238,15 +261,7 @@ export default function Home() {
             </div>
             {core.diagramNote.length > 0 && (
               <p className={styles.caption}>
-                {core.diagramNote.map((part, index) =>
-                  part.to || part.href ? (
-                    <Link key={index} to={part.to} href={part.href}>
-                      {part.text}
-                    </Link>
-                  ) : (
-                    <span key={index}>{part.text}</span>
-                  ),
-                )}
+                <LinkedText parts={core.diagramNote} />
               </p>
             )}
           </div>
@@ -255,7 +270,7 @@ export default function Home() {
         <section className={styles.section}>
           <div className="container">
             <h2 className={styles.heading}>Thành phần</h2>
-            <p className={styles.subtitle}>Lõi được xây dựng từ các phần mềm nguồn mở sau.</p>
+            <p className={styles.subtitle}>Lõi được xây dựng từ các phần mềm nguồn mở&nbsp;sau.</p>
             <div className={styles.tableFrame}>
               <table className={styles.table}>
                 <thead>

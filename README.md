@@ -21,7 +21,7 @@ Trước khi dựng trang, lệnh `npm run sync` clone repo SaigonOS ở tag m�
 
 - Các trang tài liệu lấy từ thư mục `docs`. Mục lục bên trái được dựng từ `docs/README.md`.
 - Mỗi bản phát hành một bài tin tức, lấy từ `CHANGELOG.md`.
-- Đoạn giới thiệu, lệnh cài đặt, chú thích sơ đồ và bảng thành phần trên trang chủ, lấy từ `README.md`.
+- Lệnh cài đặt, chú thích sơ đồ và bảng thành phần trên trang chủ, lấy từ `README.md`.
 - Logo và sơ đồ kiến trúc, lấy từ `docs/assets`.
 
 Do đó, tài liệu được sửa ở repo SaigonOS theo [CONTRIBUTING.md](https://github.com/tynnpdhsp/SaigonOS/blob/main/CONTRIBUTING.md) của repo đó, không sửa ở repo này. Để xem trước tài liệu chưa phát hành, đặt biến `CORE_DIR` là đường dẫn tới một bản clone của repo SaigonOS, ví dụ `CORE_DIR=../SaigonOS npm run build`.
